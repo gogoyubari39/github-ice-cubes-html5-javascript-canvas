@@ -113,21 +113,19 @@ function loadStage(stageIndex) {
 }
 
 function setStageBackground(stageIndex) {
-  const nextSource = stageBackgrounds[stageIndex];
-
-  if (nextSource && !backgroundImage.src.endsWith(encodeURI(nextSource))) {
+  const nextSource = stageBackgrounds[stageIndex % stageBackgrounds.length];
+if (nextSource && !backgroundImage.src.endsWith(encodeURI(nextSource))) {
     backgroundImage.src = nextSource;
   }
 }
 
 function updateStageButtons() {
   prevStageButton.disabled = currentStageIndex === 0;
-  // A face is unlocked only after the puzzle currently shown on it is cleared.
   nextStageButton.disabled =
     currentStageIndex === STAGES.length - 1 ||
-    !clearedStages.has(currentStageIndex) ||
     autoAdvanceTimer !== null;
 }
+
 
 function findPlayer(stageMap) {
   for (let y = 0; y < stageMap.length; y += 1) {
