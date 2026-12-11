@@ -626,11 +626,7 @@ nextStageButton.addEventListener("click", () => {
   if (awaitingExitConfirmation || gameEnded) {
     return;
   }
-
-  if (!clearedStages.has(currentStageIndex)) {
-    return;
-  }
-
+  
   loadStage(currentStageIndex + 1);
 });
 
